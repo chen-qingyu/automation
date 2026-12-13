@@ -96,7 +96,7 @@ upstream = 'github'
 
 [[repos]]
 path = 'E:/Project/semmath'
-remote = { github = 'https://github.com/semmath/semmath.git' }
+remote = { github = 'https://github.com/chen-qingyu/semmath.git', gitee = 'https://gitee.com/chobity/semmath.git' }
 upstream = 'github'
 
 [[repos]]
