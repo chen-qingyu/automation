@@ -45,7 +45,7 @@ remote = { github = 'https://github.com/chen-qingyu/bf.git', gitee = 'https://gi
 upstream = 'github'
 
 [[repos]]
-path = 'E:/Project/flags'
+path = 'E:/Project/flag-painter'
 remote = { github = 'https://github.com/chen-qingyu/flags.git' }
 upstream = 'github'
 
