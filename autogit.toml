@@ -5,7 +5,7 @@
 # upstream = the upstream remote repository host.
 
 [[repos]]
-path = 'E:/Automation'
+path = 'E:/Project/automation'
 remote = { github = 'https://github.com/chen-qingyu/automation.git', gitee = 'https://gitee.com/chobity/automation.git' }
 upstream = 'github'
 
