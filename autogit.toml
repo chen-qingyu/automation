@@ -10,6 +10,101 @@ remote = { github = 'https://github.com/chen-qingyu/automation.git', gitee = 'ht
 upstream = 'github'
 
 [[repos]]
+path = 'E:/Project/bad-apple'
+remote = { github = 'https://github.com/chen-qingyu/bad-apple.git', gitee = 'https://gitee.com/chobity/bad-apple.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/bf'
+remote = { github = 'https://github.com/chen-qingyu/bf.git', gitee = 'https://gitee.com/chobity/bf.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/black-hole'
+remote = { github = 'https://github.com/chen-qingyu/black-hole.git', gitee = 'https://gitee.com/chobity/black-hole.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/charmap'
+remote = { github = 'https://github.com/chen-qingyu/charmap.git', gitee = 'https://gitee.com/chobity/charmap.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/code-base'
+remote = { github = 'https://github.com/chen-qingyu/code-base.git', gitee = 'https://gitee.com/chobity/code-base.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/collatz-conjecture'
+remote = { github = 'https://github.com/chen-qingyu/collatz-conjecture.git', gitee = 'https://gitee.com/chobity/collatz-conjecture.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/data-structure-theory'
+remote = { github = 'https://github.com/chen-qingyu/data-structure-theory.git', gitee = 'https://gitee.com/chobity/data-structure-theory.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/flag-painter'
+remote = { github = 'https://github.com/chen-qingyu/flag-painter.git', gitee = 'https://gitee.com/chobity/flag-painter.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/flux'
+remote = { github = 'https://github.com/chen-qingyu/flux.git', gitee = 'https://gitee.com/chobity/flux.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/hello-world'
+remote = { github = 'https://github.com/chen-qingyu/hello-world.git', gitee = 'https://gitee.com/chobity/hello-world.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/hellods'
+remote = { github = 'https://github.com/chen-qingyu/hellods.git', gitee = 'https://gitee.com/chobity/hellods.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/helloos'
+remote = { github = 'https://github.com/chen-qingyu/helloos.git', gitee = 'https://gitee.com/chobity/helloos.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/hexo-console-zhihu'
+remote = { github = 'https://github.com/chen-qingyu/hexo-console-zhihu.git', gitee = 'https://gitee.com/chobity/hexo-console-zhihu.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/hexo-markdown-image'
+remote = { github = 'https://github.com/chen-qingyu/hexo-markdown-image.git', gitee = 'https://gitee.com/chobity/hexo-markdown-image.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/love-miao'
+remote = { github = 'https://github.com/chen-qingyu/love-miao.git', gitee = 'https://gitee.com/chobity/love-miao.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/mymatrix'
+remote = { github = 'https://github.com/chen-qingyu/mymatrix.git', gitee = 'https://gitee.com/chobity/mymatrix.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/pack3d'
+remote = { github = 'https://github.com/chen-qingyu/pack3d.git', gitee = 'https://gitee.com/chobity/pack3d.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/phantom-touch'
+remote = { github = 'https://github.com/chen-qingyu/phantom-touch.git', gitee = 'https://gitee.com/chobity/phantom-touch.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/polyglot-bench'
+remote = { github = 'https://github.com/chen-qingyu/polyglot-bench.git', gitee = 'https://gitee.com/chobity/polyglot-bench.git' }
+upstream = 'github'
+
+[[repos]]
 path = 'E:/Project/pyincpp'
 remote = { github = 'https://github.com/chen-qingyu/pyincpp.git', gitee = 'https://gitee.com/chobity/pyincpp.git' }
 upstream = 'github'
@@ -20,78 +115,8 @@ remote = { github = 'https://github.com/chen-qingyu/pyinrs.git', gitee = 'https:
 upstream = 'github'
 
 [[repos]]
-path = 'E:/Project/hellods'
-remote = { github = 'https://github.com/chen-qingyu/hellods.git', gitee = 'https://gitee.com/chobity/hellods.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/mymatrix'
-remote = { github = 'https://github.com/chen-qingyu/mymatrix.git', gitee = 'https://gitee.com/chobity/mymatrix.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/code-base'
-remote = { github = 'https://github.com/chen-qingyu/code-base.git', gitee = 'https://gitee.com/chobity/code-base.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/hello-world'
-remote = { github = 'https://github.com/chen-qingyu/hello-world.git', gitee = 'https://gitee.com/chobity/hello-world.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/bf'
-remote = { github = 'https://github.com/chen-qingyu/bf.git', gitee = 'https://gitee.com/chobity/bf.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/flag-painter'
-remote = { github = 'https://github.com/chen-qingyu/flags.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/charmap'
-remote = { github = 'https://github.com/chen-qingyu/charmap.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/bad-apple'
-remote = { github = 'https://github.com/chen-qingyu/bad-apple.git', gitee = 'https://gitee.com/chobity/bad-apple.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/pack3d'
-remote = { github = 'https://github.com/chen-qingyu/pack3d.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Blog'
-remote = { github = 'https://github.com/chen-qingyu/chen-qingyu.github.io.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Study/Answer C Primer Plus'
-remote = { github = 'https://github.com/chen-qingyu/answer-cprimerplus.git', gitee = 'https://gitee.com/chobity/answer-cprimerplus.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Study/Answer OSTEP'
-remote = { github = 'https://github.com/chen-qingyu/answer-ostep.git', gitee = 'https://gitee.com/chobity/answer-ostep.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Study/Answer HtDP'
-remote = { github = 'https://github.com/chen-qingyu/answer-htdp.git', gitee = 'https://gitee.com/chobity/answer-htdp.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/hexo-markdown-image'
-remote = { github = 'https://github.com/chen-qingyu/hexo-markdown-image.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/hexo-console-zhihu'
-remote = { github = 'https://github.com/chen-qingyu/hexo-console-zhihu.git' }
+path = 'E:/Project/sand-box'
+remote = { github = 'https://github.com/chen-qingyu/sand-box.git', gitee = 'https://gitee.com/chobity/sand-box.git' }
 upstream = 'github'
 
 [[repos]]
@@ -100,21 +125,31 @@ remote = { github = 'https://github.com/chen-qingyu/semmath.git', gitee = 'https
 upstream = 'github'
 
 [[repos]]
-path = 'E:/Project/sand-box'
-remote = { gitee = 'https://gitee.com/chobity/sand-box.git' }
-upstream = 'gitee'
-
-[[repos]]
-path = 'E:/Project/data-structure-theory'
-remote = { github = 'https://github.com/chen-qingyu/data-structure-theory.git', gitee = 'https://gitee.com/chobity/data-structure-theory.git' }
-upstream = 'github'
-
-[[repos]]
-path = 'E:/Project/polyglot-bench'
-remote = { github = 'https://github.com/chen-qingyu/polyglot-bench.git', gitee = 'https://gitee.com/chobity/polyglot-bench.git' }
-upstream = 'github'
-
-[[repos]]
 path = 'E:/Project/student-management'
 remote = { github = 'https://github.com/chen-qingyu/student-management.git', gitee = 'https://gitee.com/chobity/student-management.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/vcatcher'
+remote = { github = 'https://github.com/chen-qingyu/vcatcher.git', gitee = 'https://gitee.com/chobity/vcatcher.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Study/Answer C Primer Plus'
+remote = { github = 'https://github.com/chen-qingyu/answer-cprimerplus.git', gitee = 'https://gitee.com/chobity/answer-cprimerplus.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Study/Answer HtDP'
+remote = { github = 'https://github.com/chen-qingyu/answer-htdp.git', gitee = 'https://gitee.com/chobity/answer-htdp.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Study/Answer OSTEP'
+remote = { github = 'https://github.com/chen-qingyu/answer-ostep.git', gitee = 'https://gitee.com/chobity/answer-ostep.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Blog'
+remote = { github = 'https://github.com/chen-qingyu/chen-qingyu.github.io.git' }
 upstream = 'github'
