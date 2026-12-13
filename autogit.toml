@@ -103,3 +103,18 @@ upstream = 'github'
 path = 'E:/Project/sand-box'
 remote = { gitee = 'https://gitee.com/chobity/sand-box.git' }
 upstream = 'gitee'
+
+[[repos]]
+path = 'E:/Project/data-structure-theory'
+remote = { github = 'https://github.com/chen-qingyu/data-structure-theory.git', gitee = 'https://gitee.com/chobity/data-structure-theory.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/polyglot-bench'
+remote = { github = 'https://github.com/chen-qingyu/polyglot-bench.git', gitee = 'https://gitee.com/chobity/polyglot-bench.git' }
+upstream = 'github'
+
+[[repos]]
+path = 'E:/Project/student-management'
+remote = { github = 'https://github.com/chen-qingyu/student-management.git', gitee = 'https://gitee.com/chobity/student-management.git' }
+upstream = 'github'
