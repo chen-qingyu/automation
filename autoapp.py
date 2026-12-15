@@ -16,12 +16,26 @@ from common import COLOR_START, COLOR_INFO, COLOR_FINISH, COLOR_ERROR
 
 CONFIG = Path(__file__).with_name('autoapp.toml')
 NO_UPDATE = 0x8A15002B  # winget: no applicable update found
+HELP_TEXT = """\
+Install, update, or check applications listed in autoapp.toml (next to this script).
+
+Commands:
+  install  install via winget, or open the manual URL
+  update   update via winget, or open the manual URL
+  check    check availability via winget; exits non-zero if unavailable
+
+Windows only.
+"""
 
 
 def winget(args, capture=False):
-    if capture:
-        return subprocess.run(['winget', *args], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    return subprocess.run(['winget', *args])
+    try:
+        if capture:
+            return subprocess.run(['winget', *args], capture_output=True, text=True, encoding='utf-8', errors='replace')
+        return subprocess.run(['winget', *args])
+    except FileNotFoundError:
+        print(COLOR_ERROR + 'winget is not installed.')
+        sys.exit(1)
 
 
 def process_command(command, apps):
@@ -79,13 +93,7 @@ def main():
         print(COLOR_ERROR + 'This script only supports Windows.\n')
         return 1
 
-    help_text = """
-    install: install applications using `winget` or manually.
-    update:  update applications using `winget` or manually.
-    check:   check if applications are available via `winget`.
-    """
-
-    parser = argparse.ArgumentParser(prog='autoapp', description=help_text, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog='autoapp', description=HELP_TEXT, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=['install', 'update', 'check'])
     args = parser.parse_args()
 

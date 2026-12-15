@@ -1,17 +1,18 @@
-import os
+import subprocess
 import sys
 
 # check version
 if sys.version_info < (3, 12):
-    print("Require at least Python >= 3.12")
-    exit(1)
+    print('Require Python >= 3.12')
+    sys.exit(1)
+
+MIRROR = 'https://mirrors.aliyun.com/pypi/simple/'
 
 # colorize text
 try:
     import colorama
 except ModuleNotFoundError:
-    os.system('python -m pip install --upgrade -i https://mirrors.aliyun.com/pypi/simple/ pip colorama')
-    os.system('python -m pip cache purge')
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '--upgrade', '-i', MIRROR, 'colorama'], check=True)
     import colorama
 
 colorama.init(autoreset=True)

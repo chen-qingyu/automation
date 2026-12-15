@@ -23,15 +23,21 @@ GIT_OPTIONS = {
     'gc': ['--aggressive'],
 }
 HELP_TEXT = """\
-Welcome to the automatic git management program!
+Batch manage the Git repositories listed in autogit.toml (next to this script).
 
-status: check repositories status.
-clone:  clone remote repositories to local repositories.
-push:   push local repositories to remote repositories.
-pull:   pull remote repositories to local repositories.
-clean:  clean up redundant files and directories.
-remote: show a list of existing remote repositories.
-gc:     optimize the local repositories.
+Commands:
+  status  show the working tree status of each repository
+  clone   clone missing repositories and configure their push URLs
+  push    push each repository to its remotes
+  pull    pull each repository
+  clean   remove untracked and ignored files
+  remote  show the remotes of each repository
+  gc      run aggressive garbage collection
+
+Examples:
+  autogit status
+  autogit push -r pyinrs -r hellods
+  autogit push --dry-run
 """
 
 

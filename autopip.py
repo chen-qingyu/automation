@@ -11,10 +11,18 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from common import COLOR_START, COLOR_FINISH, COLOR_ERROR
+from common import COLOR_START, COLOR_FINISH, COLOR_ERROR, MIRROR
 
 CONFIG = Path(__file__).with_name('autopip.toml')
-MIRROR = 'https://mirrors.aliyun.com/pypi/simple/'
+HELP_TEXT = """\
+Install, upgrade, or clean Python packages using the current interpreter.
+
+Commands:
+  install  upgrade pip, install/upgrade packages in autopip.toml, purge the pip cache
+  clean    uninstall all packages in the current Python environment
+
+Packages are read from autopip.toml next to this script.
+"""
 
 
 def pip(args, capture=False):
@@ -64,12 +72,7 @@ def clean_pkg():
 
 
 def main():
-    help_text = """
-    install: install or upgrade a list of packages using pip in Python.
-    clean:   clean up all installed Python packages.
-    """
-
-    parser = argparse.ArgumentParser(prog='autopip', description=help_text, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog='autopip', description=HELP_TEXT, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=['install', 'clean'])
     args = parser.parse_args()
 
