@@ -2,73 +2,115 @@
 # Brief: Python script for automating batch manage git repositories.
 # Author: 青羽 (chen_qingyu@qq.com, https://chen-qingyu.github.io/)
 # CreateDate: 2022.02.11
-# Copyright (C) 2022-2025
+# Copyright (C) 2022-2026
 
-import os
-import tomllib
 import argparse
+import shlex
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
 
 from common import COLOR_START, COLOR_INFO, COLOR_FINISH, COLOR_ERROR
 
+CONFIG = Path(__file__).with_name('autogit.toml')
+GIT_OPTIONS = {
+    'status': [],
+    'push': [],
+    'pull': [],
+    'clean': ['-d', '-f', '-x'],
+    'remote': ['--verbose'],
+    'gc': ['--aggressive'],
+}
+HELP_TEXT = """\
+Welcome to the automatic git management program!
+
+status: check repositories status.
+clone:  clone remote repositories to local repositories.
+push:   push local repositories to remote repositories.
+pull:   pull remote repositories to local repositories.
+clean:  clean up redundant files and directories.
+remote: show a list of existing remote repositories.
+gc:     optimize the local repositories.
+"""
+
+
+def git(args, cwd=None, dry_run=False):
+    """Run a git command and return whether it succeeded."""
+    cmd = ['git', *args]
+
+    if dry_run:
+        print(COLOR_INFO + shlex.join(cmd))
+        return True
+
+    return subprocess.run(cmd, cwd=cwd).returncode == 0
+
 
 def main():
-    help_text = """
-    Welcome to the automatic git management program!\n
-
-    status: check repositories status.
-    clone:  clone remote repositories to local repositories.
-    push:   push local repositories to remote repositories.
-    pull:   pull remote repositories to local repositories.
-    clean:  clean up redundant files and directories.
-    remote: show a list of existing remote repositories.
-    gc:     optimize the local repositories.
-    """
-
-    # parse command
-    parser = argparse.ArgumentParser(prog="autogit", description=help_text, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", type=str, choices=['status', 'clone', 'push', 'pull', 'clean', 'remote', 'gc'])
+    parser = argparse.ArgumentParser(
+        prog='autogit',
+        description=HELP_TEXT,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument('command', choices=['status', 'clone', 'push', 'pull', 'clean', 'remote', 'gc'])
+    parser.add_argument('-r', '--repo', action='append', default=[], metavar='NAME', help='only process repositories with this name (repeatable)')
+    parser.add_argument('--dry-run', action='store_true', help='print commands without executing them')
     args = parser.parse_args()
 
-    # read data
-    with open('autogit.toml', 'rb') as f:
-        data: dict = tomllib.load(f)
-        repos: list[dict] = data['repos']
-        repos.sort(key=lambda repo: os.path.getmtime(repo['path']) if os.path.exists(repo['path']) else 0, reverse=True)
+    repos = tomllib.loads(CONFIG.read_text(encoding='utf-8'))['repos']
 
-    # process command
-    process_command(repos, args.command)
+    if args.repo:
+        names = {name.lower() for name in args.repo}
+        repos = [repo for repo in repos if Path(repo['path']).name.lower() in names]
+
+        if not repos:
+            print(COLOR_ERROR + f'No repository named: {", ".join(args.repo)}')
+            return 1
+
+    return process_command(repos, args.command, args.dry_run)
 
 
-def process_command(repos: list[dict], command: str):
-    """ Takes repositories and command as input, and performs the command on each repository. """
+def process_command(repos, command, dry_run=False):
+    print(COLOR_START + f'Start {command}.')
+    failed = []
 
-    print(COLOR_START + f"Start {command}.")
-
-    for i, repo in enumerate(repos, start=1):
-        print(COLOR_INFO + f"({i}/{len(repos)}) {command} {repo['path']}:")
+    for i, repo in enumerate(repos, 1):
+        path = Path(repo['path'])
+        print(COLOR_INFO + f'({i}/{len(repos)}) {command} {path}:')
 
         if command == 'clone':
-            if os.path.exists(repo['path']):
-                print(COLOR_INFO + f"{repo['path']} already exists.")
+            if path.exists():
+                print(f'{path} already exists.')
                 continue
 
-            os.system(f'git clone {repo['remote'][repo['upstream']]} "{repo['path']}"')
-            os.chdir(repo['path'])
-            for host, url in repo['remote'].items():
-                if host != repo['upstream']:
-                    os.system(f'git remote set-url --add origin {url}')
+            upstream = repo['remote'][repo['upstream']]
 
-        else:
-            if not os.path.exists(repo['path']):
-                print(COLOR_ERROR + f"{repo['path']} not exists.")
+            if not git(['clone', upstream, str(path)], dry_run=dry_run):
+                failed.append(path)
                 continue
 
-            os.chdir(repo['path'])
-            option = {'clean': '-d -f -x', 'remote': '--verbose', 'gc': '--aggressive'}.get(command, '')
-            os.system(f'git {command} {option}')
+            for url in repo['remote'].values():
+                if not git(['remote', 'set-url', '--add', '--push', 'origin', url], cwd=path, dry_run=dry_run):
+                    failed.append(path)
+                    break
+            continue
 
-    print(COLOR_FINISH + f"Finish {command}.")
+        if not path.exists():
+            print(COLOR_ERROR + f'{path} does not exist.')
+            failed.append(path)
+            continue
+
+        if not git([command, *GIT_OPTIONS[command]], cwd=path, dry_run=dry_run):
+            failed.append(path)
+
+    print(COLOR_FINISH + f'Finish {command}.')
+
+    if failed:
+        print(COLOR_ERROR + f'Failed ({len(failed)}): ' + ', '.join(map(str, failed)))
+        return 1
+
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

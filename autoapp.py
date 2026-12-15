@@ -2,23 +2,82 @@
 # Brief: Python script for automating install applications.
 # Author: 青羽 (chen_qingyu@qq.com, https://chen-qingyu.github.io/)
 # CreateDate: 2023.09.27
-# Copyright (C) 2023-2025
+# Copyright (C) 2023-2026
 
-import os
+import argparse
 import platform
 import subprocess
-import webbrowser
+import sys
 import tomllib
-import argparse
+import webbrowser
+from pathlib import Path
 
 from common import COLOR_START, COLOR_INFO, COLOR_FINISH, COLOR_ERROR
 
+CONFIG = Path(__file__).with_name('autoapp.toml')
+NO_UPDATE = 0x8A15002B  # winget: no applicable update found
+
+
+def winget(args, capture=False):
+    if capture:
+        return subprocess.run(['winget', *args], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return subprocess.run(['winget', *args])
+
+
+def process_command(command, apps):
+    failed = []
+
+    for i, app in enumerate(apps, 1):
+        name, method = app['name'], app['method']
+        print(COLOR_START + f'({i}/{len(apps)}) Start {command} {name}...')
+
+        match (command, method):
+            case ('install', 'winget'):
+                if winget(['list', '--exact', '--id', app['id']], capture=True).returncode == 0:
+                    print(COLOR_INFO + f'{name} is already installed.')
+                elif winget(['install', '--exact', '--id', app['id'], '--source', 'winget']).returncode != 0:
+                    failed.append(name)
+
+            case ('update', 'winget'):
+                if winget(['upgrade', '--exact', '--id', app['id']]).returncode not in (0, NO_UPDATE):
+                    failed.append(name)
+
+            case ('install' | 'update', 'manual'):
+                webbrowser.open(app['url'])
+                input(COLOR_INFO + f'Please {command} {name} manually.')
+
+            case ('check', 'winget'):
+                if winget(['show', '--exact', '--id', app['id'], '--source', 'winget'], capture=True).returncode == 0:
+                    print(COLOR_INFO + f'{name} is available via winget.')
+                else:
+                    print(COLOR_ERROR + f'{name} was not found in winget.')
+                    failed.append(name)
+
+            case ('check', 'manual'):
+                if winget(['search', name, '--source', 'winget']).returncode == 0:
+                    print(COLOR_INFO + f'{name} is available via winget.')
+                else:
+                    print(COLOR_ERROR + f'{name} was not found in winget.')
+                    failed.append(name)
+
+            case _:
+                print(COLOR_ERROR + 'Error: Wrong method.')
+                failed.append(name)
+
+        print(COLOR_FINISH + f'Finish {command} {name}.\n')
+
+    if failed:
+        label = 'Not available' if command == 'check' else 'Failed'
+        print(COLOR_ERROR + f'{label} ({len(failed)}): ' + ', '.join(failed))
+        return 1
+
+    return 0
+
 
 def main():
-    # check platform
     if platform.system() != 'Windows':
-        print(COLOR_ERROR + "This script only supports Windows.\n")
-        exit(-1)
+        print(COLOR_ERROR + 'This script only supports Windows.\n')
+        return 1
 
     help_text = """
     install: install applications using `winget` or manually.
@@ -26,51 +85,14 @@ def main():
     check:   check if applications are available via `winget`.
     """
 
-    # parse command
-    parser = argparse.ArgumentParser(prog="autoapp", description=help_text, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", type=str, choices=['install', 'update', 'check'])
+    parser = argparse.ArgumentParser(prog='autoapp', description=help_text, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('command', choices=['install', 'update', 'check'])
     args = parser.parse_args()
 
-    # read data
-    with open('autoapp.toml', 'rb') as f:
-        data: dict = tomllib.load(f)
-        apps: list[dict] = data['apps']
+    apps = tomllib.loads(CONFIG.read_text(encoding='utf-8'))['apps']
 
-    # process command
-    process_command(args.command, apps)
-
-
-def process_command(command: str, apps: list[dict]):
-    for i, app in enumerate(apps, start=1):
-        print(COLOR_START + f"({i}/{len(apps)}) Start {command} {app['name']}...")
-
-        match (command, app['method']):
-            case ('install', 'winget'):
-                result = subprocess.run(['winget', 'list', app['id']], capture_output=True, text=True, encoding='utf-8')
-                if app['id'] in result.stdout:
-                    print(COLOR_INFO + f"{app['name']} is already installed.")
-                else:
-                    os.system(f'winget install --exact --id {app['id']} --source winget')
-
-            case ('update', 'winget'):
-                os.system(f'winget upgrade --exact --id {app['id']}')
-
-            case ('install' | 'update', 'manual'):
-                webbrowser.open(app['url'])
-                input(COLOR_INFO + f"Please {command} {app['name']} manually.")
-
-            case ('check', 'winget'):
-                print(COLOR_INFO + f"{app['name']} is already in winget.")
-                continue
-
-            case ('check', 'manual'):
-                os.system(f'winget search "{app['name']}"')
-
-            case _:
-                print(COLOR_ERROR + "Error: Wrong method.")
-
-        print(COLOR_FINISH + f"Finish {command} {app['name']}.\n")
+    return process_command(args.command, apps)
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
