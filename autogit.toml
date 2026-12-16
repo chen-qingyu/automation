@@ -40,11 +40,6 @@ remote = { github = 'https://github.com/chen-qingyu/collatz-conjecture.git', git
 upstream = 'github'
 
 [[repos]]
-path = 'E:/Project/data-structure-theory'
-remote = { github = 'https://github.com/chen-qingyu/data-structure-theory.git', gitee = 'https://gitee.com/chobity/data-structure-theory.git' }
-upstream = 'github'
-
-[[repos]]
 path = 'E:/Project/flag-painter'
 remote = { github = 'https://github.com/chen-qingyu/flag-painter.git', gitee = 'https://gitee.com/chobity/flag-painter.git' }
 upstream = 'github'
